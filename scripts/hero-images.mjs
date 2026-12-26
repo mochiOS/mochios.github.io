@@ -33,10 +33,23 @@ async function render(browser, dir, lang, path) {
     await page.addStyleTag({ content: ".site-header { visibility: hidden !important; }" });
     await hero.evaluate(async element => {
         await Promise.all([...element.querySelectorAll("img")].map(image => image.decode()));
-        await document.fonts.ready;
-        if ([...document.fonts].some(font => font.status === "error")) {
-            throw new Error("Hero font failed to load");
+        // Astro also registers local fallback faces (e.g. Arial on Linux).
+        // Check the primary web font for each Hero text weight, not every fallback.
+        const weights = new Set();
+        for (const node of element.querySelectorAll("h1, .button, figcaption")) {
+            const style = getComputedStyle(node);
+            const family = style.fontFamily.split(",")[0];
+            weights.add(`${style.fontWeight} 16px ${family}`);
         }
+        for (const font of weights) {
+            try {
+                const faces = await document.fonts.load(font, "mochiOS");
+                if (!faces.length) throw new Error("No matching web font");
+            } catch (error) {
+                throw new Error(`Hero font failed to load: ${font} (${error})`);
+            }
+        }
+        await document.fonts.ready;
     });
     const box = await hero.boundingBox();
     if (!box || Math.round(box.height) !== height || box.y !== top) {
