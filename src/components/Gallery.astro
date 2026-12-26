@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import Rail from "./Rail.astro";
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+    "../../assets/about/**/*.{png,webp,avif,jpg,jpeg}",
+    { eager: true },
+);
+import { locale } from "../i18n";
+const { t } = locale(Astro.url.pathname);
+const descriptions: Record<string, string> = {
+    "01-workspace.webp": t.gallery.workspace,
+    "02-files.webp": t.gallery.files,
+    "03-communication.webp": t.gallery.communication,
+    "04-writing.webp": t.gallery.writing,
+};
+const slides = Object.entries(images).sort(([a], [b]) => a.localeCompare(b, "ja", { numeric: true }));
+---
+
+{slides.length > 0 && (
+    <Rail id="screenshots" label={t.gallery.label} count={slides.length} gallery>
+        {slides.map(([path, { default: image }], index) => (
+            <li>
+                <Image
+                    src={image}
+                    alt={descriptions[path.split("/").pop()!] ?? t.gallery.fallback + " " + (index + 1)}
+                    widths={[480, 768, 1080, 1440, 1920].filter((width) => width < image.width).concat(Math.min(2280, image.width))}
+                    sizes="(max-width: 48rem) 88vw, (max-width: 94rem) 76vw, 1140px"
+                    format="webp"
+                    quality={90}
+                    loading="lazy"
+                    decoding="async"
+                />
+            </li>
+        ))}
+    </Rail>
+)}
+
+<style>
+    li { display: grid; place-items: center; }
+    img {
+        width: 100%;
+        border-radius: var(--radius-xl);
+        outline: 1px solid var(--border-subtle);
+        outline-offset: -1px;
+    }
+    @media (max-width: 48rem) {
+        img { border-radius: var(--radius-l); }
+    }
+</style>

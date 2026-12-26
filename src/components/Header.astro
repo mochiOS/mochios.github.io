@@ -1,40 +1,183 @@
+---
+import { locale } from "../i18n";
+import logo from "../../assets/mochimochi-kun.svg?url";
+import { links } from "../site";
+const routes = locale(Astro.url.pathname);
+const { t } = routes;
+---
+
 <header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="/" aria-label="mochiOS home">mochiOS</a>
-
-        <nav class="primary-nav" aria-label="Primary">
-            <a href="/#about">About</a>
-            <a href="https://developer.mochios.org">Developer</a>
-            <a href="https://github.com/mochiOS">GitHub</a>
+    <div class="header-inner wrap">
+        <a class="brand" href={routes.home + "#top"} aria-label="mochiOS">
+            <img src={logo} width="44" height="44" alt="" />
+        </a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label={t.ui.menu}>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="navigation" aria-label={t.ui.main}>
+            <a href={routes.home + "#about"}>{t.nav.about}</a>
+            <a href={links.developer}>{t.nav.development}</a>
+            <a href={routes.home + "#download"}>{t.nav.install}</a>
+            <a href={links.github}>{t.nav.github}</a>
+            <a href={routes.security} aria-current={Astro.url.pathname === routes.security ? "page" : undefined}>{t.nav.security}</a>
         </nav>
-
-        <div class="header-actions">
-            <button
-                class="theme-toggle"
-                type="button"
-                aria-label="表示テーマを切り替える"
-                title="表示テーマを切り替える"
-            >
-                <span aria-hidden="true">◐</span>
+        <div class="tools">
+            <select class="language" aria-label={t.ui.language} autocomplete="off" hidden>
+                <option lang="ja" value={routes.ja} selected={routes.lang === "ja"}>{t.ui.languages.ja}</option>
+                <option lang="en" value={/^\/(404|500)(\.html|\/)?$/.test(routes.ja) ? "/en/" : routes.en} selected={routes.lang === "en"}>{t.ui.languages.en}</option>
+            </select>
+            <a class="language" href={routes.alternate} lang={routes.other} hreflang={routes.other}>{t.ui.languages[routes.other]}</a>
+            <button class="theme-toggle" type="button" aria-label={t.ui.dark}>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="moon" d="M20.8 13.1A9 9 0 1 1 10.9 3.2a7.2 7.2 0 0 0 9.9 9.9Z" />
+                    <g class="sun">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                    </g>
+                </svg>
             </button>
         </div>
     </div>
 </header>
 
-<script is:inline>
-    (() => {
-        const root = document.documentElement;
-        const button = document.querySelector(".theme-toggle");
-        const saved = localStorage.getItem("theme");
-        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const initialTheme = saved ?? (systemDark ? "dark" : "light");
+<script>
+    const header = document.querySelector<HTMLElement>(".site-header")!;
+    const language = header.querySelector<HTMLSelectElement>("select.language")!;
+    language.addEventListener("change", () => {
+        const target = new URL(location.href);
+        target.pathname = language.value;
+        location.assign(target);
+    });
+    window.addEventListener("pageshow", () => {
+        language.selectedIndex = Array.from(language.options).findIndex(option => option.defaultSelected);
+    });
+    header.querySelector<HTMLAnchorElement>("a.language")!.hidden = true;
+    language.hidden = false;
+    const menu = header.querySelector<HTMLButtonElement>(".menu")!;
+    const close = () => menu.setAttribute("aria-expanded", "false");
 
-        root.dataset.theme = initialTheme;
-
-        button?.addEventListener("click", () => {
-            const next = root.dataset.theme === "dark" ? "light" : "dark";
-            root.dataset.theme = next;
-            localStorage.setItem("theme", next);
-        });
-    })();
+    menu.addEventListener("click", () => {
+        menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    header.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+            close();
+            menu.focus();
+        }
+    });
+    document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target as Node)) close();
+    });
+    header.addEventListener("focusout", (event) => {
+        if (!header.contains(event.relatedTarget as Node)) close();
+    });
+    window.matchMedia("(max-width: 46rem)").addEventListener("change", close);
 </script>
+
+<style>
+    .site-header {
+        position: fixed;
+        z-index: 10;
+        inset: 0 0 auto;
+        background: var(--background);
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        min-height: var(--header-height);
+    }
+    .brand, .menu, .theme-toggle {
+        display: grid;
+        place-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-m);
+    }
+    .tools { display: flex; justify-self: end; align-items: center; }
+    .language:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        padding-inline: 6px;
+        border: 0;
+        background: var(--background);
+        cursor: pointer;
+        font-family: inherit;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        border-radius: var(--radius-m);
+    }
+    .language:hover { color: var(--accent-hovered); }
+    .brand { justify-self: start; }
+    .theme-toggle {
+        justify-self: end;
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
+        color: var(--text-primary);
+    }
+    .theme-toggle:hover { background: var(--surface-subtle); }
+    .theme-toggle:active { background: var(--border-subtle); }
+    .sun, :global([data-theme="dark"]) .moon { display: none; }
+    :global([data-theme="dark"]) .sun { display: inline; }
+    @media (scripting: none) { .theme-toggle { display: none; } }
+    nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 3.2vw, 56px);
+        font-size: 0.9375rem;
+        font-weight: 500;
+    }
+    nav a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--text-primary);
+    }
+    .menu { display: none; }
+    @media (max-width: 46rem) {
+        .header-inner { grid-template-columns: 1fr auto auto; }
+        .menu {
+            display: grid;
+            gap: 6px;
+            background: none;
+            border: 0;
+            color: var(--text-primary);
+        }
+        .menu span {
+            width: 22px;
+            height: 2px;
+            border-radius: 1px;
+            background: currentColor;
+        }
+        .menu[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+        .menu[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+        nav {
+            position: absolute;
+            inset: 100% 0 auto;
+            display: block;
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            padding: 8px var(--gutter) 16px;
+            max-height: calc(100dvh - var(--header-height));
+            overflow: auto;
+        }
+        .menu[aria-expanded="false"] + nav { display: none; }
+        nav a { min-height: 48px; }
+        @media (scripting: none) {
+            .menu { display: none; }
+            .menu[aria-expanded="false"] + nav {
+                position: static;
+                display: flex;
+                padding: 0;
+                border: 0;
+            }
+            .header-inner { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; }
+        }
+    }
+</style>

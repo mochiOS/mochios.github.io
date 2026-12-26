@@ -1,0 +1,18 @@
+mochiOS Website
+
+Website source and GNU GPL v3 license
+https://github.com/mochiOS/mochios.github.io
+https://github.com/mochiOS/mochios.github.io/blob/main/license
+
+Third-party materials retain their respective licenses.
+
+Inter — Copyright 2020 The Inter Project Authors
+SIL Open Font License 1.1 — /Inter-OFL.txt
+
+Astro — Copyright (c) 2021 Fred K. Schott
+MIT License — /Astro-MIT.txt
+
+Photographs shown in the desktop screenshots
+Authors, sources, license links and display changes are listed at
+https://www.mochios.org/photo-credits/
+https://www.mochios.org/en/photo-credits/

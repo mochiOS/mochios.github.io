@@ -1,0 +1,74 @@
+---
+interface Props { topic: string }
+const { topic } = Astro.props;
+import { locale } from "../i18n";
+const { t } = locale(Astro.url.pathname);
+---
+<details>
+    <summary aria-label={t.ui.detailsLabel.replace("{topic}", topic)}>{t.ui.details}</summary>
+    <div class="explanation">
+        <slot />
+    </div>
+</details>
+
+<style>
+    details { max-width: 48rem; margin: 24px auto 0; }
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: fit-content;
+        min-height: 48px;
+        padding-inline: 12px;
+        margin-inline: auto;
+        border-radius: var(--radius-m);
+        list-style: none;
+        color: var(--accent-hovered);
+        font-weight: 500;
+        cursor: pointer;
+        transition: color var(--fast);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { color: var(--accent-pressed); }
+    summary::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+    }
+    details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .explanation {
+        text-align: left;
+        color: var(--text-secondary);
+        font-size: 1.0625rem;
+        line-height: 1.95;
+        padding-block: 8px 24px;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .explanation :global(h3) {
+        margin-block: 32px 8px;
+        font-size: 1.3rem;
+        line-height: 1.5;
+        color: var(--text-primary);
+    }
+    .explanation :global(p + p) { margin-top: 12px; }
+    .explanation :global(a) {
+        color: var(--accent-hovered);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (interpolate-size: allow-keywords) {
+            details::details-content {
+                interpolate-size: allow-keywords;
+                height: 0;
+                overflow: clip;
+                transition: height 180ms ease, content-visibility 180ms allow-discrete;
+            }
+            details[open]::details-content { height: auto; }
+        }
+    }
+</style>

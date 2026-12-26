@@ -1,0 +1,11 @@
+---
+interface Props { text: string; links?: string[] }
+const { text, links = [] } = Astro.props;
+// Bracketed labels point to the supplied URLs in order. Never render raw HTML.
+const parts = text.split(/\[([^\]]+)\]/);
+if (parts.length !== 2 * links.length + 1) throw new Error("Translation link count mismatch: " + text);
+---
+{parts.map((part, i) => i % 2
+    ? <a href={links[(i - 1) / 2]}>{part}</a>
+    : part.split("\n").map((line, j) => <>{j > 0 && <wbr />}{line}</>)
+)}

@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+import monitor from "../../assets/desktop.png";
+import { locale } from "../i18n";
+const { t } = locale(Astro.url.pathname);
+---
+
+<section class="hero wrap" aria-labelledby="headline">
+    <div class="message">
+        <h1 id="headline">{t.hero.headline.split("\n").map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+        <div class="actions">
+            <a class="button primary" href="#download">{t.ui.download}</a>
+            <a class="button" href="#about">{t.hero.about}</a>
+        </div>
+    </div>
+    <figure>
+        <div class="monitor">
+            <Image
+                src={monitor}
+                alt={t.hero.alt}
+                widths={[640, 960, 1280, 1600, 1920]}
+                sizes="(max-width: 40rem) 122vw, (max-width: 55rem) and (min-height: 52rem) 768px, (max-width: 103rem) 67vw, 1120px"
+                format="webp"
+                quality={90}
+                priority
+            />
+        </div>
+        <figcaption>{t.hero.caption}</figcaption>
+    </figure>
+</section>
+
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 42% 55%;
+        justify-content: space-between;
+        align-items: center;
+        min-height: calc(100vh - var(--header-height));
+        min-height: calc(100svh - var(--header-height));
+        padding-block: clamp(40px, 6svh, 88px);
+    }
+    .message { container-type: inline-size; }
+    h1 {
+        font-size: 4.6vw;
+        font-size: clamp(1.625rem, 13cqw, 5rem);
+        line-height: 1.075;
+        letter-spacing: -0.052em;
+    }
+    h1:lang(ja) {
+        font-size: min(12.3cqw, 5rem);
+        line-height: 1.28;
+        letter-spacing: -0.035em;
+    }
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: clamp(28px, 3vw, 48px);
+    }
+    .actions a { min-width: 9rem; }
+    @container (max-width: 21rem) {
+        .actions:lang(ja) { gap: 8px; }
+        .actions:lang(ja) a {
+            min-width: 0;
+            padding-inline: min(4cqw, 14px);
+            font-size: clamp(0.8125rem, 5.4cqw, 0.9375rem);
+        }
+    }
+    figure {
+        width: 100%;
+        max-width: max(85%, calc(114svh - 13rem));
+        justify-self: end;
+    }
+    /* The 1920px render has 260px of transparent space on each side. */
+    .monitor { overflow: clip; }
+    .monitor img {
+        width: calc(100% * 1920 / 1400);
+        margin-inline-start: calc(-100% * 260 / 1400);
+        max-width: none;
+    }
+    figcaption {
+        margin: 16px auto 0;
+        color: color-mix(in srgb, var(--text-tertiary) 60%, var(--text-secondary));
+        text-align: center;
+        text-wrap: balance;
+        font-size: 0.75rem;
+    }
+    @media (min-width: 35rem) and (max-width: 55rem) {
+        .actions { gap: 8px; }
+        .actions a { min-width: 0; font-size: 0.9375rem; padding-inline: 16px; }
+    }
+    @media (min-width: 35rem) and (max-height: 32rem) {
+        .hero { padding-block: 16px; }
+        figure { max-width: max(60%, calc((100svh - 10rem) * 1.29)); }
+    }
+    @media (35rem <= width <= 42rem) and (max-height: 32rem) {
+        .hero { grid-template-columns: 46% 51%; }
+        .actions a { min-height: 44px; font-size: 0.875rem; padding-inline: 12px; }
+        figcaption { margin-top: 8px; }
+    }
+    @media (width < 35rem), (max-width: 40rem) and (height > 32rem), (max-width: 55rem) and (min-height: 52rem) {
+        .hero {
+            grid-template-columns: 100%;
+            align-content: center;
+            gap: clamp(40px, 6svh, 64px);
+            text-align: center;
+        }
+        .actions { justify-content: center; margin-top: 24px; }
+        h1 { font-size: clamp(2rem, 12.9cqw, 3.75rem); }
+        h1:lang(ja) { font-size: min(12.3cqw, 3.75rem); }
+        figure { justify-self: center; max-width: min(35rem, 52svh); }
+        figcaption { margin-top: 12px; }
+    }
+    @media (max-width: 25rem) {
+        .actions { gap: 8px; }
+        .actions a { padding-inline: 16px; min-width: 0; font-size: 0.9375rem; }
+    }
+    @media (width < 35rem) and (max-height: 48rem), (max-width: 40rem) and (32rem < height <= 48rem) {
+        .hero { padding-block: 14px; gap: 24px; }
+        h1 { font-size: clamp(2rem, min(12.9cqw, 7svh), 3.75rem); }
+        .actions { margin-top: 16px; }
+        figure { max-width: max(16rem, 48svh); }
+    }
+</style>

@@ -1,18 +1,69 @@
-<footer class="site-footer">
-    <div class="footer-inner">
-        <div>
-            <a class="footer-brand" href="/">mochiOS</a>
-            <p>The computer, made personal again.</p>
-        </div>
+---
+import { locale } from "../i18n";
+import { links } from "../site";
 
-        <nav class="footer-links" aria-label="Footer">
-            <a href="https://developer.mochios.org">Developer</a>
-            <a href="https://github.com/mochiOS">GitHub</a>
-            <a href="https://www.mochios.org/contribute.html">Contribute</a>
+const routes = locale(Astro.url.pathname);
+const { t } = routes;
+const groups = [
+    { title: "mochiOS", items: [
+        [t.nav.about, routes.home + "#about"],
+        [t.nav.install, routes.home + "#download"],
+        [t.nav.security, routes.security],
+    ] },
+    { title: t.nav.developers, items: [
+        ["mochiOS Developer", links.developer],
+        ["SDK", links.sdk],
+        ["GitHub", links.github],
+    ] },
+    { title: t.nav.legal, items: [
+        [t.nav.privacy, links.privacy],
+        [t.nav.terms, links.terms],
+        [t.nav.license, links.license],
+        [t.credits.title, routes.credits],
+    ] },
+];
+---
+
+<footer>
+    <div class="wrap">
+        <nav aria-label={t.nav.footer}>
+            {groups.map(({ title, items }) => (
+                <div>
+                    <h2>{title}</h2>
+                    <ul>
+                        {items.map(([label, href]) => (
+                            <li><a href={href}>{label}</a></li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </nav>
-    </div>
-
-    <div class="footer-bottom">
-        <span>Copyright © 2026 mochiOS team.</span>
+        <p lang="en">Copyright (c) 2026 mochiOS Team.</p>
     </div>
 </footer>
+
+<style>
+    footer {
+        background: var(--surface-subtle);
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+    .wrap { max-width: 64rem; }
+    nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px 16px;
+        padding-block: 56px 40px;
+    }
+    h2 { font-size: 1em; color: var(--text-primary); margin-bottom: 8px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; }
+    a:hover { text-decoration: underline; }
+    p { border-top: 1px solid var(--border); padding-block: 24px 32px; font-size: 0.8125rem; }
+    @media (pointer: coarse) {
+        a { min-height: 44px; }
+    }
+    @media (max-width: 36rem) {
+        nav { grid-template-columns: 1fr 1.2fr; padding-block: 40px 32px; }
+    }
+</style>

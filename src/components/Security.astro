@@ -1,0 +1,77 @@
+---
+import { locale } from "../i18n";
+import { Image } from "astro:assets";
+import Rail from "./Rail.astro";
+import Copy from "./Copy.astro";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+    "../../assets/security/*.{png,webp,avif,jpg,jpeg}",
+    { eager: true },
+);
+const images = new Map(Object.entries(screenshots).map(([path, image]) =>
+    [path.split("/").pop()!.split(".")[0], image.default] as const
+));
+const routes = locale(Astro.url.pathname);
+const { t } = routes;
+const features = [
+    { id: "01-isolation", ...t.features.isolation },
+    { id: "02-data-access", ...t.features.dataaccess },
+    { id: "03-operation-safety", ...t.features.operationsafety },
+];
+---
+
+<section id="security" aria-labelledby="security-title">
+    <h2 class="wrap" id="security-title"><Copy text={t.home.security} /></h2>
+    <Rail id="security-features" label={t.ui.security} count={features.length}>
+        {features.map(({ id, title, body, alt }) => {
+            const image = images.get(id);
+            return (
+                <li>
+                    {image && (
+                        <Image
+                            src={image}
+                            alt={alt}
+                            widths={[480, 720, 960].filter((width) => width < image.width).concat(Math.min(1440, image.width))}
+                            sizes="(max-width: 48rem) 90vw, (max-width: 103rem) 43vw, 704px"
+                            quality={90}
+                            format="webp"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    )}
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                </li>
+            );
+        })}
+    </Rail>
+    <a class="button" href={routes.security}>{t.home.more}</a>
+</section>
+
+<style>
+    section { padding-top: var(--section-space); text-align: center; }
+    section :global(.track) {
+        --inset: max(var(--gutter), (100% - var(--page-width)) / 2);
+        padding-inline: var(--inset);
+        scroll-padding-inline: var(--inset);
+        mask-image: linear-gradient(to right, transparent, black var(--inset),
+            black calc(100% - var(--inset)), transparent);
+    }
+    li { text-align: start; }
+    img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: contain;
+        border-radius: var(--radius-xl);
+        background: var(--surface-subtle);
+        margin-bottom: 24px;
+    }
+    h3 { font-size: clamp(1.25rem, 1.65vw, 1.625rem); line-height: 1.5; }
+    p {
+        margin-top: 16px;
+        font-size: 1.0625rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+    }
+    .button { margin-top: 32px; max-width: calc(100% - 2 * var(--gutter)); }
+</style>

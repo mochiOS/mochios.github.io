@@ -6,6 +6,7 @@ import Base from "../layouts/Base.astro";
     title="Contribute — mochiOS"
     description="Help build mochiOS through code, design, documentation, testing, and more."
 >
+    <div lang="en" class="contribution">
     <section class="contribute-hero">
         <div class="contribute-hero-inner">
             <p class="section-kicker">Contribute</p>
@@ -248,9 +249,19 @@ import Base from "../layouts/Base.astro";
             </div>
         </div>
     </section>
+    </div>
 </Base>
 
 <style>
+    .contribution {
+        --blue: var(--accent);
+        --ink-secondary: var(--text-secondary);
+        --ink-tertiary: var(--text-tertiary);
+        --line: var(--border);
+        --max-width: var(--page-width);
+        --surface: var(--background);
+        --surface-soft: var(--surface-subtle);
+    }
     .contribute-hero {
         min-height: 620px;
         padding: 128px 24px 120px;

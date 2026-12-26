@@ -1,0 +1,196 @@
+---
+import Base from "../layouts/Base.astro";
+import MoreDetails from "../components/MoreDetails.astro";
+import SecurityVisual from "../components/SecurityVisual.astro";
+
+import { locale } from "../i18n";
+const { t } = locale(Astro.url.pathname);
+import Copy from "../components/Copy.astro";
+const root = "https://github.com/mochiOS";
+const os = root + "/mochiOS";
+const docs = os + "/blob/master/docs";
+const kernel = root + "/mnu/blob/master";
+const boot = root + "/boot/blob/main/src";
+const hypervisor = root + "/mBoot/blob/master";
+const ipm = root + "/ipm/blob/master";
+---
+
+<Base title={t.seo.securityTitle} description={t.seo.securityDescription}>
+    <div class="wrap security">
+        <header>
+            <h1>{t.security.heading}<span>{t.security.accent}</span></h1>
+            <p>{t.security.intro}</p>
+            <a class="scroll-cue" href="#isolation" aria-label={t.security.scroll}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v17m-7-7 7 7 7-7" />
+                </svg>
+            </a>
+        </header>
+
+        <section id="isolation">
+            <h2><Copy text={t.security.isolation.title} /></h2>
+            <p>{t.security.isolation.body}</p>
+            <SecurityVisual scene="isolation" />
+            <MoreDetails topic={t.security.isolation.topic}>
+                <h3>{t.security.isolation.memoryTitle}</h3>
+                <p><Copy text={t.security.isolation.process} links={[docs + "/development/desktop-architecture.md"]} /></p>
+                <p><Copy text={t.security.isolation.memory} links={[kernel + "/src/mem/address_space.rs"]} /></p>
+                <h3>{t.security.isolation.kernelTitle}</h3>
+                <p><Copy text={t.security.isolation.kernel} links={[kernel + "/src/arch/x86_64/syscall.rs"]} /></p>
+                <h3>{t.security.isolation.ipcTitle}</h3>
+                <p><Copy text={t.security.isolation.handles} links={[kernel + "/src/task/handle_table.rs"]} /></p>
+                <p><Copy text={t.security.isolation.ipc} links={[kernel + "/docs/ipc.md"]} /></p>
+                <p>{t.security.isolation.domains}</p>
+            </MoreDetails>
+        </section>
+
+        <section>
+            <h2><Copy text={t.security.sharing.title} /></h2>
+            <p>{t.security.sharing.body}</p>
+            <SecurityVisual scene="sharing" />
+            <MoreDetails topic={t.security.sharing.topic}>
+                <h3>{t.security.sharing.pickerTitle}</h3>
+                <p>{t.security.sharing.portal}</p>
+                <p>{t.security.sharing.file}</p>
+                <h3>{t.security.sharing.delegationTitle}</h3>
+                <p><Copy text={t.security.sharing.delegation} links={[kernel + "/src/syscall/handle.rs"]} /></p>
+                <p><Copy text={t.security.sharing.save} links={["https://github.com/mochiOS/services/blob/main/workspace/src/file_targets.rs", "https://github.com/mochiOS/services/blob/main/workspace/src/save_transaction.rs"]} /></p>
+                <h3>{t.security.sharing.statusTitle}</h3>
+                <p><Copy text={t.security.sharing.status} links={[docs + "/application-manifest.md", docs + "/services/application-resource-authority.md"]} /></p>
+            </MoreDetails>
+        </section>
+
+        <section>
+            <h2><Copy text={t.security.effect.title} /></h2>
+            <p>{t.security.effect.body}</p>
+            <SecurityVisual scene="inspection" />
+            <p>{t.security.effect.definition}</p>
+            <MoreDetails topic={t.security.effect.topic}>
+                <h3>{t.security.effect.permissionTitle}</h3>
+                <p>{t.security.effect.retry}</p>
+                <h3>{t.security.effect.planTitle}</h3>
+                <p>{t.security.effect.plan}</p>
+                <p>{t.security.effect.constraints}</p>
+                <h3>{t.security.effect.scopeTitle}</h3>
+                <p><Copy text={t.security.effect.commit} links={[ipm + "/src/transition.c"]} /></p>
+                <p><Copy text={t.security.effect.tests} links={[ipm + "/src/ea01_dispatch.c", ipm + "/tests/ea01_dispatch_test.c", hypervisor + "/scripts/test-ea-status.sh"]} /></p>
+                <p>{t.security.effect.scope}</p>
+            </MoreDetails>
+        </section>
+
+        <section>
+            <h2><Copy text={t.security.system.title} /></h2>
+            <p>{t.security.system.body}</p>
+            <MoreDetails topic={t.security.system.topic}>
+                <h3>{t.security.system.rolesTitle}</h3>
+                <p><Copy text={t.security.system.roles} links={[hypervisor + "/readme.md", docs + "/mboot/about.md"]} /></p>
+                <dl>
+                    <dt>mochiOS System Domain</dt>
+                    <dd>{t.security.system.os}</dd>
+                    <dt>mDriver Hardware Domain</dt>
+                    <dd>{t.security.system.hardware}</dd>
+                    <dt>Linux Application Domain</dt>
+                    <dd>{t.security.system.linux}</dd>
+                </dl>
+                <h3>{t.security.system.memoryTitle}</h3>
+                <p><Copy text={t.security.system.memory} links={[hypervisor + "/src/domain.rs"]} /></p>
+                <p><Copy text={t.security.system.dma} links={[hypervisor + "/src/iommu.rs", docs + "/mboot/device-isolation.md"]} /></p>
+                <h3>{t.security.system.failureTitle}</h3>
+                <p>{t.security.system.config}</p>
+                <p>{t.security.system.recovery}</p>
+                <h3>{t.security.system.bootTitle}</h3>
+                <p><Copy text={t.security.system.boot} links={[boot + "/loader.rs"]} /></p>
+                <p><Copy text={t.security.system.image} links={[boot + "/system_image.rs"]} /></p>
+                <p><Copy text={t.security.system.rollback} links={[boot + "/anti_rollback.rs"]} /></p>
+                <p><Copy text={t.security.system.tests} links={[docs + "/os-update-design.md"]} /></p>
+            </MoreDetails>
+        </section>
+
+        <div class="resources">
+            <div><h2>{t.security.advisories}</h2><a class="text-link" href={os + "/tree/master/security"}>{t.security.learn}</a></div>
+            <div><h2>{t.security.report}</h2><a class="text-link" href={os + "/security/policy#報告方法"}>{t.security.submit}</a></div>
+        </div>
+    </div>
+</Base>
+
+<style>
+    .security { text-align: center; max-width: 76rem; }
+    header {
+        position: relative;
+        min-height: calc(100vh - var(--header-height));
+        min-height: calc(100svh - var(--header-height));
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        padding-block: 72px;
+        gap: clamp(28px, 5svh, 48px);
+    }
+    .scroll-cue {
+        position: absolute;
+        bottom: 16px;
+        inset-inline: 0;
+        margin-inline: auto;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        color: var(--text-secondary);
+    }
+    .scroll-cue:hover { color: var(--accent-hovered); }
+    #isolation { scroll-margin-top: 32px; }
+    h1 {
+        font-size: clamp(2.25rem, min(12.3vw, 13svh), 7rem);
+        line-height: 1.14;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        word-break: keep-all;
+    }
+    h1:lang(en) { font-size: clamp(1.75rem, min(9vw, 13svh), 7rem); }
+    h1 span { display: block; color: var(--accent); }
+    header > p {
+        max-width: 34em;
+        font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+        line-height: 1.75;
+        color: var(--text-secondary);
+        text-wrap: balance;
+    }
+    @media (max-height: 32rem) {
+        header { gap: 16px; padding-block: 12px 56px; }
+        .scroll-cue { bottom: 4px; }
+        h1 { font-size: min(11svh, 12vw); }
+        h1:lang(en) { font-size: min(11svh, 9vw); }
+        header > p { font-size: 1rem; line-height: 1.5; }
+    }
+    section + section { margin-top: var(--section-space); }
+    section > h2 { max-width: 19em; margin-inline: auto; font-size: clamp(1.5rem, 3.3vw, 3.25rem); }
+    section > p {
+        margin: 24px auto 0;
+        max-width: 37em;
+        font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+        line-height: 1.9;
+        color: var(--text-secondary);
+        text-wrap: balance;
+    }
+    dl { margin: 24px 0; }
+    dt { font-weight: 600; color: var(--text-primary); }
+    dd { margin: 0 0 16px; }
+    .resources {
+        display: grid;
+        grid-template-columns: 1fr 1px 1fr;
+        gap: 24px;
+        padding-block: var(--section-space);
+    }
+    .resources::before {
+        content: "";
+        grid-area: 1 / 2;
+        background: var(--border);
+    }
+    .resources h2 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+    .resources a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; }
+    @media (max-width: 48rem) {
+        .resources { grid-template-columns: 1fr; grid-template-rows: auto 1px auto; }
+        .resources::before { grid-area: 2 / 1; }
+        section > h2 { word-break: auto-phrase; }
+    }
+</style>

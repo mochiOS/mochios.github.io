@@ -1,0 +1,173 @@
+{
+  "seo": {
+    "homeTitle": "mochiOS — An open-source OS designed to make security simple",
+    "homeDescription": "Explore mochiOS, an open-source operating system in development. See the desktop, discover how apps stay isolated and learn how you choose what to share.",
+    "securityTitle": "mochiOS security — App isolation and data protection",
+    "securityDescription": "Learn how mochiOS protects your data, from app isolation and file permissions to Effect Architecture and boot checks. See what’s implemented and what’s planned."
+  },
+  "home": {
+    "philosophy": "Security without compromise.",
+    "philosophyBody": "We believe security and ease of use go hand in hand. The easiest choice should also be the safest. That’s the idea we built mochiOS around.",
+    "desktop": "Simple. Just the way you like it.",
+    "desktopBody": "Working on a project? Making something new? Taking care of everyday tasks? Intuitive controls let you set up your workspace just the way you want it.",
+    "open": "Open development. An open future.",
+    "openBody": "Curious about how mochiOS is built and how it works? Our source code and development process are open to everyone. Anyone can contribute or check how we protect your data. Ready to dive in? ",
+    "learn": "(Learn more)",
+    "download": "Download mochiOS",
+    "status": "In development",
+    "guide": "Installation guide",
+    "developers": "For developers",
+    "developerBody": "Turn your idea into an app. Even if you’ve never built one before, the mochiOS SDK and developer documentation will help you get started.",
+    "security": "Secure. Simple. Fast.",
+    "more": "Learn more about security"
+  },
+  "features": {
+    "isolation": {
+      "title": "Separate apps. Connected when you need them.",
+      "body": "Each app runs in its own space to help keep problems from spreading. When apps need to work together, they can do so securely.",
+      "alt": "A photo of Nakanoshima open in Files beside a draft in Mail"
+    },
+    "dataaccess": {
+      "title": "You choose what to share.",
+      "body": "Photos, documents, personal information. You decide what an app gets to see. Everything else stays private.",
+      "alt": "A single photo selected in the Viewer file picker"
+    },
+    "operationsafety": {
+      "title": "Protection beyond permissions.",
+      "body": "Giving an app permission doesn’t give it free rein. mochiOS also checks whether the action itself is safe.",
+      "alt": "A document saved in Edit and the resulting file in Files"
+    }
+  },
+  "ui": {
+    "light": "Switch to light mode",
+    "menu": "Menu",
+    "main": "Main",
+    "language": "Select language",
+    "languages": { "ja": "日本語", "en": "English" },
+    "dark": "Switch to dark mode",
+    "security": "Security features",
+    "detailsLabel": "Learn more about {topic}",
+    "details": "Learn more",
+    "previous": "Previous item in {label}",
+    "slide": "Show screenshot {index}",
+    "next": "Next item in {label}",
+    "download": "Download"
+  },
+  "credits": {
+    "title": "Photo credits",
+    "description": "Photographs of Osaka used in mochiOS screenshots.",
+    "intro": "These photos of Osaka appear in mochiOS screenshots. Select a title to view the original on Wikimedia Commons. The photos are scaled down and sometimes partly obscured by overlapping windows. Their colors and content are unchanged.",
+    "headers": [
+      "Filename in screenshot",
+      "Original work",
+      "Author",
+      "License"
+    ],
+    "notice": "The filenames in the screenshots are titles for a fictional photo collection. Each work is subject to the terms listed above. Its use does not imply endorsement by the photographer."
+  },
+  "gallery": {
+    "workspace": "The mochiOS desktop with Files, Edit, Mail and the Dock",
+    "files": "A photo selected in Files and a night view of Nakanoshima open in Viewer",
+    "communication": "The Mail inbox and a sample email about photos",
+    "writing": "Selected text in an Edit document",
+    "label": "Desktop screenshots",
+    "fallback": "mochiOS desktop"
+  },
+  "visual": {
+    "isolation": "Blue ink spreads only in the Mail tank. The two other tanks stay clear.",
+    "sharing": "Only the selected photo reaches Mail. The originals stay in Files.",
+    "inspection": "An X-ray scanner reveals the contents of a suitcase."
+  },
+  "security": {
+    "heading": "How does mochiOS ",
+    "accent": "protect you?",
+    "scroll": "Read about app isolation",
+    "intro": "When you open an app, share a photo or save a document, what happens behind the scenes? Here’s how mochiOS helps keep you safe as you go about your day.",
+    "isolation": {
+      "title": "One screen. Separate spaces.",
+      "body": "Your file manager, email app and word processor share a screen, but each runs in its own space. If something goes wrong in one app, that helps keep the problem from spreading.",
+      "memoryTitle": "When windows overlap, does memory overlap too?",
+      "process": "The basic unit of isolation for native apps is a process. Threads in the same process share an address space. In separate processes, the same address usually points to different data. The [desktop] brings the windows together on screen.",
+      "memory": "Virtual memory makes this possible. The mochiOS kernel, mnu, maps virtual addresses to physical memory one page at a time. The CPU uses page tables to check whether user code can access a page, write to it or run code from it. When mnu [sets up an address space], the original memory permissions set the upper limit.",
+      "kernelTitle": "When an app calls the kernel",
+      "kernel": "On x86-64, kernel page-table isolation (KPTI) keeps the kernel heap and task management data out of the user page tables while apps run. The [system call handler] in mnu switches to the kernel page tables and restores the original mappings on return. Many operating systems use this approach to memory protection.",
+      "ipcTitle": "How apps work together",
+      "handles": "A capability specifies which operations are allowed on a resource. An app refers to that resource by a number called an ObjectHandle. The kernel looks it up in a [handle table] to find the corresponding object and rights. The file system also checks access to files.",
+      "ipc": "Apps use interprocess communication ([IPC]) for short requests and replies. For larger transfers, they can share just the pages they need. Writes to shared memory and requests to authorized services can affect other processes. Isolation alone cannot control how data is used after it is shared.",
+      "domains": "At another level, mBoot separates operating systems and drivers into virtual machines called Domains. Native apps don’t each need a virtual machine of their own.",
+      "topic": "app isolation"
+    },
+    "sharing": {
+      "title": "Share just what you choose.",
+      "body": "You want to send one photo, not a lifetime of memories. With mochiOS, you can pick exactly what to share.",
+      "pickerTitle": "You choose the photo. The app opens it.",
+      "portal": "An app can read one photo without access to the entire folder. A file portal connects your selection to the app. In the mochiOS file picker, Files displays the choices and Workspace opens the file you select.",
+      "file": "The app receives a FileHandle for the open file. A read-only handle carries no write permission. Sending back a path shown on screen doesn’t give the app access to other files. The file system service resolves the path and checks the scope of access together.",
+      "delegationTitle": "Passing on fewer rights",
+      "delegation": "Passing some of your rights to another app is called delegation. When mnu [duplicates an ObjectHandle], it checks that duplication is allowed and that the requested rights fall within the original set. Restricting the handle sent over IPC limits what the recipient can do with it. The recipient can still copy the data it reads.",
+      "save": "Saving has its own safeguards. Workspace keeps the parent folder and filename of the [selected destination]. It uses them until the [save is committed], so a later request cannot substitute another destination.",
+      "statusTitle": "Where this applies today",
+      "status": "Apps declare the rights they need in their [manifest]. The [migration notes] show that Calculator and Edit now have dedicated storage. Viewer still has broader read access for tasks such as browsing folders. The photo example illustrates the design. It does not mean the development version of Mail can already complete the attachment process.",
+      "topic": "data access"
+    },
+    "effect": {
+      "title": "What an app can do. And what it actually does.",
+      "body": "A passport doesn’t let you bring just anything through customs. Likewise, mochiOS checks both the permissions an app holds and the safety of the action it wants to take.",
+      "definition": "What will the action change? Is that change acceptable? Evaluating the effects of an action alongside the permissions behind it is the idea we call Effect Architecture.",
+      "permissionTitle": "When permission alone isn’t enough",
+      "retry": "Imagine a one-time grant to share data. The first request gets no reply. If the same request arrives again, should it create another share? Checking the caller’s permissions alone won’t tell you how far the original request got.",
+      "planTitle": "Considering the outcome before acting",
+      "plan": "The Effect Architecture Specification 1.0 (chapters 11–14 and 24) calls a change to a protected resource an Effect. IPM, an independent protection mechanism, checks the caller, target, arguments and basis for authorization. It checks preconditions such as whether the target is still valid and whether any uses remain. It then prepares the proposed state without publishing it.",
+      "constraints": "IPM checks the constraints on the resource and the operation, including conditions that must hold across the change. For example, shared pages must stay within the permitted range, and a single use must not count twice. Authorizing and committing the plan is separate from applying it to memory. At execution time the grant must still be valid and no stop order may be in force.",
+      "scopeTitle": "Implementation and limits",
+      "commit": "IPM’s [commit function] first compares the expected starting values with the current ones. If they have changed, it won’t overwrite them based on stale assumptions. It writes the new values only after the proposed change passes every check.",
+      "tests": "IPM’s [request handler] and [tests] cover retries, reply destinations and requests with uncertain outcomes. An [mBoot test configuration] runs IPM and the caller in separate Domains to exercise memory sharing, suspension and resumption.",
+      "scope": "The specification aims to put changes to protected resources through these checks. Coverage of every app action has yet to be verified. Guarantees extend only to changes described by the rules and resources the system can control. IPM cannot judge the contents of a photo or tell whether you meant to send it to a particular person.",
+      "topic": "Effect Architecture"
+    },
+    "system": {
+      "title": "Protecting the foundations.",
+      "body": "What if something goes wrong with the very system that keeps you safe? mochiOS separates responsibilities and permissions from the ground up to limit the impact.",
+      "rolesTitle": "Who manages the screen? Who runs the hardware?",
+      "roles": "[mBoot] is a hypervisor that runs directly on the hardware. It allocates CPU time, memory and devices to virtual machines. The [system design] separates three roles.",
+      "os": "This Domain runs mnu and system services. It manages the desktop and apps and decides where to route input and files.",
+      "hardware": "Linux drivers operate the physical devices assigned to this Domain. Other Domains use their functions through virtual devices.",
+      "linux": "This environment for Linux apps is designed to use virtual displays and disks instead of accessing physical devices directly.",
+      "memoryTitle": "CPUs and devices reach memory in different ways",
+      "memory": "mBoot maintains [separate memory mappings for each Domain]. On x86-64, Intel EPT or AMD NPT maps guest addresses to physical memory. The mappings keep other Domains’ memory out of reach except for explicitly shared pages.",
+      "dma": "Direct memory access (DMA) lets devices read and write memory without going through the CPU. It needs a separate [IOMMU]. The principle is to deny access first, then allow only the regions each device needs. The [proposal for direct device assignment] mainly limits what a device can reach. It cannot guarantee correct driver output or device behavior.",
+      "failureTitle": "Containing a failure",
+      "config": "The standard mBoot configurations for physical hardware and qemu-system currently start IPM with device assignment disabled. Reading a test disk through a dedicated virtual machine uses a separate test configuration.",
+      "recovery": "If Linux apps fail, the design aims to reclaim just their Domain. If a device stops, apps that depend on it are affected too. Resuming requires confirmation that previous access has stopped and fresh authorization has been granted. A failure in mBoot itself may require a full restart. Automatic recovery is not guaranteed on all hardware.",
+      "bootTitle": "What can you trust at startup?",
+      "boot": "UEFI Secure Boot verifies boot programs against keys trusted by the firmware. When Secure Boot is required, the mochiOS [bootloader] checks whether it is enabled and whether the firmware is in setup mode. The keys managed by UEFI serve a different purpose from the key that verifies the OS image.",
+      "image": "Next, [image verification] checks the system area, kernel, metadata and initial file system against signed information. Supported configurations keep the system area read-only after startup and separate from user data.",
+      "rollback": "Older official builds can still have valid signatures. To [prevent rollback], the loader determines the minimum allowed build from a nonvolatile UEFI variable and its own built-in minimum. It raises the floor only after a trial build is confirmed as stable. A hardware owner resetting firmware settings falls outside this trust boundary.",
+      "tests": "According to the [update design and test records], a host-side test tool confirmed trial boots in a virtual environment. Automatic confirmation by the OS and power-loss tests on physical disks remain unfinished. Which checks run depends on the boot path, hardware and build configuration.",
+      "topic": "system protection"
+    },
+    "advisories": "Security advisories",
+    "report": "Report a vulnerability",
+    "learn": "Learn more",
+    "submit": "Submit a report"
+  },
+  "hero": {
+    "alt": "mochiOS desktop with Edit and Mail open on a monitor",
+    "caption": "This image is from the development stage; it may be subject to change by the time of release.",
+    "about": "What's this?",
+    "headline": "Make the \nsecure choice \nthe easy choice."
+  },
+  "nav": {
+    "about": "About",
+    "development": "Development",
+    "install": "Install",
+    "github": "Github",
+    "security": "Security",
+    "developers": "Developers",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "license": "License",
+    "footer": "Footer"
+  }
+}

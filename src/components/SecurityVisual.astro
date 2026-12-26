@@ -1,0 +1,41 @@
+---
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+
+import { locale } from "../i18n";
+const { t } = locale(Astro.url.pathname);
+const scenes = {
+    isolation: { alt: t.visual.isolation, mode: "once" },
+    sharing: { alt: t.visual.sharing, mode: "scroll" },
+    inspection: { alt: t.visual.inspection, mode: "still" },
+} as const;
+interface Props { scene: keyof typeof scenes }
+const { scene } = Astro.props;
+const { alt, mode } = scenes[scene];
+function asset(name: string) {
+    return existsSync(resolve("public/security", name)) ? "/security/" + name : undefined;
+}
+const still = asset(scene + ".webp");
+const movie = mode !== "still" && asset(scene + ".mp4");
+---
+<figure class:list={["visual", { empty: !still && !movie }]} role="img" aria-label={alt}>
+    {still && <img src={still} loading="lazy" decoding="async" alt="" />}
+    {movie && <video muted playsinline preload="none" data-mode={mode} data-src={movie} aria-hidden="true"></video>}
+</figure>
+
+<script>
+    import { setupScene } from "../scene";
+    document.querySelectorAll<HTMLVideoElement>("video[data-mode]").forEach(setupScene);
+</script>
+
+<style>
+    .visual {
+        position: relative;
+        margin: clamp(32px, 5vw, 72px) auto 0;
+        max-width: 68rem;
+        aspect-ratio: 2 / 1;
+    }
+    .empty { background: var(--surface-subtle); border-radius: var(--radius-xl); }
+    img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    video:not([data-ready]) { visibility: hidden; }
+</style>

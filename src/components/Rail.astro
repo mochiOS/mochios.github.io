@@ -1,0 +1,130 @@
+---
+interface Props {
+    id: string;
+    label: string;
+    count: number;
+    gallery?: boolean;
+}
+const { id, label, count, gallery = false } = Astro.props;
+import { locale } from "../i18n";
+const { t } = locale(Astro.url.pathname);
+---
+
+<div class:list={["rail", { gallery }]} data-rail={count > 1 || undefined}>
+    <ul class="track" id={id} aria-label={label} role="list">
+        <slot />
+    </ul>
+    {count > 1 && (
+        <div class="controls" hidden>
+            <button type="button" aria-label={t.ui.previous.replace("{label}", label)} aria-controls={id} data-prev>
+                <span aria-hidden="true"></span>
+            </button>
+            {gallery && (
+                <div class="dots">
+                    {Array.from({ length: count }, (_, i) => (
+                        <button type="button" aria-label={t.ui.slide.replace("{index}", String(i + 1))} aria-controls={id} data-index={i}></button>
+                    ))}
+                </div>
+            )}
+            <button type="button" aria-label={t.ui.next.replace("{label}", label)} aria-controls={id} data-next>
+                <span aria-hidden="true"></span>
+            </button>
+            <span class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+        </div>
+    )}
+</div>
+
+<script>
+    import { setupRail } from "../rail";
+    document.querySelectorAll<HTMLElement>("[data-rail]").forEach(setupRail);
+</script>
+
+<style>
+    .rail {
+        --gap: clamp(24px, 3vw, 48px);
+        --item: calc((100% - var(--gap)) / 2);
+        margin-top: clamp(40px, 5vw, 80px);
+    }
+    .track {
+        position: relative;
+        display: flex;
+        gap: var(--gap);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+    }
+    .track[tabindex] { scrollbar-width: none; }
+    .gallery .track {
+        --item: min(76%, 71.25rem);
+        /* One centered picture can stand alone, or reveal its neighbors. */
+        gap: clamp(12px, 2.2vw, 40px);
+        align-items: center;
+    }
+    .track > :global(li) {
+        flex: 0 0 var(--item);
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+    .gallery .track > :global(li) { scroll-snap-align: center; }
+    .gallery .track > :global(li:first-child) { margin-left: calc((100% - var(--item)) / 2); }
+    .gallery .track > :global(li:last-child) { margin-right: calc((100% - var(--item)) / 2); }
+    .track:focus-visible { outline-offset: -3px; }
+    .track[tabindex] :global(img) { cursor: grab; }
+    .track :global(img) { -webkit-user-drag: none; user-select: none; }
+    .track.dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
+    .controls:not([hidden]) {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        margin: 24px auto 0;
+        width: min(100%, 44rem);
+    }
+    button {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: var(--surface-subtle);
+        border: none;
+        border-radius: 50%;
+        color: var(--text-primary);
+    }
+    button:hover:enabled { color: var(--accent-hovered); background: var(--accent-soft); }
+    button:active:enabled { color: var(--accent-pressed); transition: none; }
+    button:disabled { color: var(--border-strong); }
+    button span {
+        width: 11px;
+        height: 11px;
+        border: solid currentColor;
+        border-width: 2px 2px 0 0;
+        transform: translateX(-2px) rotate(45deg);
+    }
+    [data-prev] span { transform: translateX(2px) rotate(-135deg); }
+    .dots {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+    .dots button { background: transparent; }
+    .dots button::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--border-strong);
+    }
+    .dots button:hover::before { background: var(--accent-hovered); }
+    .dots button[aria-current]::before { background: var(--accent); outline: 1px solid var(--accent); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 48rem) {
+        .rail { --item: 100%; --gap: 16px; }
+        .gallery .track { --item: 88%; }
+        .controls:not([hidden]) { margin-top: 16px; }
+    }
+</style>
