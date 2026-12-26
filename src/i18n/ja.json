@@ -74,6 +74,7 @@
     "fallback": "mochiOSのデスクトップ画面"
   },
   "visual": {
+    "pending": "画像は現在準備中です。",
     "isolation": "3つの水槽のうち、Mailの水槽だけに青いインクが広がる様子",
     "sharing": "Filesの箱に写真を残したまま、選んだ1枚だけがMailの箱に渡る様子",
     "inspection": "X線荷物検査機でスーツケースの中身を確認する様子"

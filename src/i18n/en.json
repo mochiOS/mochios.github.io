@@ -74,6 +74,7 @@
     "fallback": "mochiOS desktop"
   },
   "visual": {
+    "pending": "Image coming soon.",
     "isolation": "Blue ink spreads only in the Mail tank. The two other tanks stay clear.",
     "sharing": "Only the selected photo reaches Mail. The originals stay in Files.",
     "inspection": "An X-ray scanner reveals the contents of a suitcase."
