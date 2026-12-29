@@ -1,7 +1,7 @@
 {
   "seo": {
-    "homeTitle": "mochiOS — An open-source OS designed to make security simple",
-    "homeDescription": "Explore mochiOS, an open-source operating system in development. See the desktop, discover how apps stay isolated and learn how you choose what to share.",
+    "homeTitle": "mochiOS",
+    "homeDescription": "Make the secure choice the easy choice.",
     "securityTitle": "mochiOS security — App isolation and data protection",
     "securityDescription": "Learn how mochiOS protects your data, from app isolation and file permissions to Effect Architecture and boot checks. See what’s implemented and what’s planned."
   },
@@ -10,7 +10,7 @@
     "philosophyBody": "We believe security and ease of use go hand in hand. The easiest choice should also be the safest. That’s the idea we built mochiOS around.",
     "desktop": "Simple. Just the way you like it.",
     "desktopBody": "Working on a project? Making something new? Taking care of everyday tasks? Intuitive controls let you set up your workspace just the way you want it.",
-    "open": "Open development. An open future.",
+    "open": "Open development.",
     "openBody": "Curious about how mochiOS is built and how it works? Our source code and development process are open to everyone. Anyone can contribute or check how we protect your data. Ready to dive in? ",
     "learn": "(Learn more)",
     "download": "Download mochiOS",

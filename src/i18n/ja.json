@@ -1,23 +1,23 @@
 {
   "seo": {
-    "homeTitle": "mochiOS — 安全性と使いやすさを両立するオープンソースOS",
-    "homeDescription": "mochiOSは、安全な選択をいちばん簡単にすることを目指して開発中のオープンソースOSです。デスクトップの操作画面や、アプリの隔離、共有するデータを自分で選べる仕組みを紹介します。",
-    "securityTitle": "mochiOSのセキュリティ — アプリの隔離とデータの保護",
-    "securityDescription": "アプリを開くとき、写真を共有するとき、mochiOSはどうやってデータを守るのか。アプリの隔離、アクセス権、Effect Architecture、起動時の検証を、設計と実装状況を交えて解説します。"
+    "homeTitle": "mochiOS",
+    "homeDescription": "Make the secure choice the easy choice.",
+    "securityTitle": "mochiOS — セキュリティ",
+    "securityDescription": "How to Protect?"
   },
   "home": {
     "philosophy": "安全のために、\n使いやすさを諦めない。",
     "philosophyBody": "私たちは、安全性と使いやすさは相反するものではないと考えています。最も簡単な選択が、最も安全な選択であるように。mochiOSは、その考え方から設計されたオペレーティングシステムです。",
     "desktop": "シンプルに、\n思いのままに。",
     "desktopBody": "仕事も、創作も、日々のちょっとした作業でも？はい、直感的な操作で、あなたの思い描く作業環境を作れます。",
-    "open": "開かれた開発、\n開かれた未来。",
+    "open": "開かれた開発。",
     "openBody": "どう作られ、どう動くのか。mochiOSはOS本体のソースコードと開発過程をすべて公開しています。誰でも開発に参加でき、だれでも安全性を確かめることが可能です。勉強熱心な方はこちらへ！",
     "learn": "（詳しく見る）",
     "download": "mochiOSをダウンロード",
     "status": "開発中",
     "guide": "インストールガイド",
     "developers": "開発者の皆様へ",
-    "developerBody": "あなたのアイデアをアプリケーションにしましょう！知識がなくてもmochiOS SDKと開発者向けドキュメントがあなたのアプリケーション開発をサポートします。",
+    "developerBody": "あなたのアイデアをアプリケーションにしましょう！プログラミングができなくてもmochiOS SDKと開発者向けドキュメントがあなたのアプリケーション開発をサポートします。",
     "security": "安全に簡単に、\nそして軽快に。",
     "more": "セキュリティについて詳しく見る"
   },
@@ -28,7 +28,7 @@
       "alt": "Filesで中之島の写真をプレビューしながらMailで下書きを作成している画面"
     },
     "dataaccess": {
-      "title": "見せたいものだけ、見せられる。",
+      "title": "見せたいものだけ。",
       "body": "写真や文書、個人情報。アプリに何を見せるかはあなたが決めることです。必要のないデータまで渡す必要はありません。",
       "alt": "Viewerのファイル選択画面で写真を1枚選んだ状態"
     },
