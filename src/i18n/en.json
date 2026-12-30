@@ -5,6 +5,26 @@
     "securityTitle": "mochiOS security — App isolation and data protection",
     "securityDescription": "Learn how mochiOS protects your data, from app isolation and file permissions to Effect Architecture and boot checks. See what’s implemented and what’s planned."
   },
+  "errors": {
+    "404": {
+      "title": "Page not found",
+      "description": "Check the address for a typo. The page may have moved.",
+      "alt": "Mochimochi-kun searches with a magnifying glass and says “Can’t find it!”"
+    },
+    "500": {
+      "title": "Something went wrong on our end",
+      "description": "The server couldn’t load this page. Try reloading it.",
+      "alt": "Mochimochi-kun looks down and says “Oh no!”"
+    },
+    "503": {
+      "title": "Temporarily unavailable",
+      "description": "Please wait a little while and try again.",
+      "alt": "Mochimochi-kun holds a sign that says “Working on it. Hang tight!”"
+    },
+    "home": "Go home",
+    "support": "Search Support",
+    "retry": "Reload page"
+  },
   "home": {
     "philosophy": "Security without compromise.",
     "philosophyBody": "We believe security and ease of use go hand in hand. The easiest choice should also be the safest. That’s the idea we built mochiOS around.",

@@ -26,7 +26,7 @@ const { t } = routes;
         <div class="tools">
             <select class="language" aria-label={t.ui.language} autocomplete="off" hidden>
                 <option lang="ja" value={routes.ja} selected={routes.lang === "ja"}>{t.ui.languages.ja}</option>
-                <option lang="en" value={/^\/(404|500)(\.html|\/)?$/.test(routes.ja) ? "/en/" : routes.en} selected={routes.lang === "en"}>{t.ui.languages.en}</option>
+                <option lang="en" value={routes.en} selected={routes.lang === "en"}>{t.ui.languages.en}</option>
             </select>
             <a class="language" href={routes.alternate} lang={routes.other} hreflang={routes.other}>{t.ui.languages[routes.other]}</a>
             <button class="theme-toggle" type="button" aria-label={t.ui.dark}>

@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { slugs } from "../support";
 
 // Each static Astro page is a separate URL, including English translations.
-const pages = Object.keys(import.meta.glob(["./**/*.astro", "!./404.astro", "!./500.astro"]))
+const pages = Object.keys(import.meta.glob(["./**/*.astro", "!./**/{404,500,503}.astro"]))
     .filter(page => !page.includes("["))
     .map(page => page.slice(1).replace(/\.astro$/, "").replace(/\/index$/, "") + "/");
 for (const base of ["/support/", "/en/support/"]) {

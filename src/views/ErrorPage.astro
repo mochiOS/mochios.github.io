@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import { locale } from "../i18n";
+
+interface Props { code: 404 | 500 | 503 }
+const { code } = Astro.props;
+const { home, support, t: { errors } } = locale(Astro.url.pathname);
+const { title, description, alt } = errors[code];
+const digits = String(code);
+const missing = code === 404;
+---
+
+<Base title={code + " – " + title + " – mochiOS"} description={description}>
+    <section class="error wrap" aria-labelledby="message">
+        <div class="code" role="img" aria-label={code + " — " + alt}>
+            <span>{digits[0]}</span>
+            <img src={"/errors/" + code + ".svg"} width="250" height="250" alt="0" />
+            <span>{digits[2]}</span>
+        </div>
+        <h1 id="message">{title}</h1>
+        <p>{description}</p>
+        <div class="actions">
+            {missing ? (
+                <a class="button primary" href={home}>{errors.home}</a>
+            ) : (
+                <button class="button primary" type="button" onclick="location.reload()">{errors.retry}</button>
+            )}
+            <a class="button" href={missing ? support : home}>{missing ? errors.support : errors.home}</a>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .error {
+        min-height: calc(100svh - var(--header-height));
+        padding-block: clamp(48px, 8svh, 112px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .code {
+        display: flex;
+        align-items: center;
+        gap: .055em;
+        font-size: min(30vw, 32svh, 15rem);
+        font-weight: 600;
+        line-height: 1;
+        color: #000;
+        margin-bottom: clamp(20px, 4svh, 48px);
+    }
+    .code img { width: 1em; height: 1em; }
+    :global([data-theme="dark"]) .code { color: var(--text-primary); }
+    :global([data-theme="dark"]) .code img {
+        background: white;
+        border-radius: 22%;
+        padding: .04em;
+    }
+    h1 {
+        font-size: clamp(1.625rem, 3.6vw, 3.25rem);
+        letter-spacing: -.035em;
+        line-height: 1.35;
+    }
+    p {
+        margin-top: 16px;
+        color: var(--text-secondary);
+        font-size: clamp(1rem, 1.5vw, 1.25rem);
+        text-wrap: balance;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+    }
+    button.primary:hover { background: var(--accent-hovered); }
+    @media (max-width: 28rem) {
+        .actions { flex-direction: column; width: min(100%, 17rem); }
+    }
+    @media (scripting: none) {
+        button { display: none; }
+    }
+</style>

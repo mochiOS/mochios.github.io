@@ -12,7 +12,7 @@ interface Props {
 }
 const routes = locale(Astro.url.pathname);
 const { t } = routes;
-const errorPage = /^\/(404|500)(\.html|\/)?$/.test(Astro.url.pathname);
+const errorPage = /^\/(404|500|503)(\.html|\/)?$/.test(routes.ja);
 const { title = t.seo.homeTitle, description = t.seo.homeDescription } = Astro.props;
 const ja = new URL(routes.ja, Astro.site);
 const en = new URL(routes.en, Astro.site);
