@@ -34,23 +34,13 @@ const published = article && new Intl.DateTimeFormat(lang, { dateStyle: "long", 
                 {guide && <img class="reader" src={guide} alt="" />}
                 <h1>{copy.title}</h1>
                 <SupportSearch entries={all} />
-                <nav aria-label={copy.browse}>
-                    <div class="products">
-                        {categories.map(key => {
-                            const { icon, name } = products[key];
-                            return icon && (
-                                <a href={url(key)}>
-                                    <Image class={key} src={icon} width={key === "mochios" ? 336 : 168} alt="" loading="eager" />
-                                    {name}
-                                </a>
-                            );
-                        })}
-                    </div>
-                    <div class="more-apps">
-                        {categories.filter(key => !products[key].icon).map(key => (
-                            <a href={url(key)}>{products[key].name}</a>
-                        ))}
-                    </div>
+                <nav class="products" aria-label={copy.browse}>
+                    {categories.map(key => (
+                        <a href={url(key)}>
+                            <Image class={key} src={products[key].icon} width={key === "mochios" ? 336 : 168} alt="" loading="eager" />
+                            {products[key].name}
+                        </a>
+                    ))}
                 </nav>
             </div>
             <section class="featured">
@@ -100,7 +90,7 @@ const published = article && new Intl.DateTimeFormat(lang, { dateStyle: "long", 
                     </article>
                 ) : (
                     <header class="product-title">
-                        {product.icon && <Image class={category} src={product.icon} width={category === "mochios" ? 360 : 180} alt="" />}
+                        <Image class={category} src={product.icon} width={category === "mochios" ? 360 : 180} alt="" />
                         <div><h1>{product.name}</h1><p>{description}</p></div>
                     </header>
                 )}

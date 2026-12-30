@@ -5,6 +5,15 @@ import mail from "../assets/support/mail.png";
 import terra from "../assets/support/terra.png";
 import edit from "../assets/support/edit.png";
 import settings from "../assets/support/settings.png";
+import calculator from "../assets/support/calculator.svg";
+import calendar from "../assets/support/calendar.svg";
+import diskUtility from "../assets/support/disk-utility.png";
+import fonts from "../assets/support/fonts.png";
+import defaultApp from "../assets/support/default-app.svg";
+import keychain from "../assets/support/keychain.png";
+import systemMonitor from "../assets/support/system-monitor.png";
+import terminal from "../assets/support/terminal.png";
+import viewer from "../assets/support/viewer.png";
 import workspace from "../assets/about/01-workspace.webp";
 import photos from "../assets/about/02-files.webp";
 import inbox from "../assets/about/03-communication.webp";
@@ -18,15 +27,16 @@ export const products = {
     terra: { name: "Terra", icon: terra },
     edit: { name: "Edit", icon: edit },
     settings: { name: "Settings", icon: settings },
-    calculator: { name: "Calculator", icon: null },
-    calendar: { name: "Calendar", icon: null },
-    "disk-utility": { name: "Disk Utility", icon: null },
-    fonts: { name: "Fonts", icon: null },
-    keyboard: { name: "Keyboard", icon: null },
-    keychain: { name: "Keychain", icon: null },
-    "system-monitor": { name: "System Monitor", icon: null },
-    terminal: { name: "Terminal", icon: null },
-    viewer: { name: "Viewer", icon: null },
+    calculator: { name: "Calculator", icon: calculator },
+    calendar: { name: "Calendar", icon: calendar },
+    "disk-utility": { name: "Disk Utility", icon: diskUtility },
+    fonts: { name: "Fonts", icon: fonts },
+    // Keyboard has no icon in its manifest. Match the default shown by Binder.
+    keyboard: { name: "Keyboard", icon: defaultApp },
+    keychain: { name: "Keychain", icon: keychain },
+    "system-monitor": { name: "System Monitor", icon: systemMonitor },
+    terminal: { name: "Terminal", icon: terminal },
+    viewer: { name: "Viewer", icon: viewer },
 };
 export type Product = keyof typeof products;
 export const categories = Object.keys(products) as Product[];
