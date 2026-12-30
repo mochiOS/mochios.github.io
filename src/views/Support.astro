@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import SupportSearch from "../components/SupportSearch.astro";
+import { locale } from "../i18n";
+import { categories, featured, guides, products, screenshots, topics, type Product } from "../support";
+import "../styles/support.css";
+
+// Only display the creator's artwork when supplied. Keep its original proportions.
+const [guide] = Object.values(import.meta.glob<string>("../../assets/support/guide.{svg,png,webp}", {
+    eager: true, query: "?url", import: "default",
+}));
+
+interface Props { slug?: string }
+const { slug } = Astro.props;
+const { lang, support, t } = locale(Astro.url.pathname);
+const copy = t.support;
+const all = guides(lang);
+const byId = (id: string) => all.find(entry => entry.id === id)!;
+const article = slug && !categories.includes(slug as Product) ? byId(slug) : undefined;
+const category = article?.product ?? (slug as Product | undefined);
+const product = category && products[category];
+const title = article?.title ?? product?.name;
+const description = article?.summary ?? (category ? copy.categories[category] : copy.description);
+const list = article ? article.related.map(byId) : all.filter(entry => entry.product === category);
+const Content = article?.page.Content;
+const url = (id: string) => support + id + "/";
+const published = article && new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(article.date));
+---
+<Base title={title ? title + " – " + copy.title : copy.title} description={description}>
+    <div class="support">
+        {!slug ? <>
+            <div class="wrap intro">
+                {guide && <img class="reader" src={guide} alt="" />}
+                <h1>{copy.title}</h1>
+                <SupportSearch entries={all} />
+                <nav class="products" aria-label={copy.browse}>
+                    {categories.map(key => (
+                        <a href={url(key)}>
+                            <Image class={key} src={products[key].icon} width={key === "mochios" ? 336 : 168} alt="" loading="eager" />
+                            {products[key].name}
+                        </a>
+                    ))}
+                </nav>
+            </div>
+            <section class="featured">
+                <div class="wrap">
+                    <h2>{copy.guides}</h2>
+                    <div class="guides">
+                        {featured.map(byId).map(entry => (
+                            <a href={url(entry.id)}>
+                                <Image src={screenshots[entry.image!]} alt={entry.alt!} widths={[480, 800, 1200]} sizes="(max-width: 46rem) 88vw, 32rem" quality={88} />
+                                <div>
+                                    <h3>{entry.title}</h3>
+                                    <p>{entry.summary}</p>
+                                    <span>{copy.read} <span aria-hidden="true">›</span></span>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </section>
+            <section class="wrap topics">
+                <h2>{copy.topics}</h2>
+                <ul class="link-list">
+                    {topics.map(byId).map(entry => (
+                        <li><a href={url(entry.id)}>{entry.title}<span aria-hidden="true">›</span></a></li>
+                    ))}
+                </ul>
+            </section>
+        </> : product && category && (
+            <div class="wrap reading">
+                <nav class="crumb" aria-label={copy.breadcrumb}>
+                    <a href={support}>{copy.title}</a>
+                    <span aria-hidden="true">›</span>
+                    {article ? <a href={url(category)}>{product.name}</a> : <span aria-current="page">{product.name}</span>}
+                </nav>
+                {article && Content ? (
+                    <article>
+                        <h1>{article.title}</h1>
+                        <p class="summary">{article.summary}</p>
+                        <p class="meta">
+                            <span>{article.version}</span>
+                            <span>{copy.published} <time datetime={article.date}>{published}</time></span>
+                        </p>
+                        {article.image && (
+                            <Image src={screenshots[article.image]} alt={article.alt!} widths={[640, 1000, 1600]} sizes="(max-width: 52rem) 90vw, 48rem" quality={92} loading="eager" />
+                        )}
+                        <div class="instructions"><Content /></div>
+                    </article>
+                ) : (
+                    <header class="product-title">
+                        <Image class={category} src={product.icon} width={category === "mochios" ? 360 : 180} alt="" />
+                        <div><h1>{product.name}</h1><p>{description}</p></div>
+                    </header>
+                )}
+                <section>
+                    {article && <h2>{copy.related}</h2>}
+                    <ul class="link-list">
+                        {list.map(entry => (
+                            <li><a href={url(entry.id)}><div>{entry.title}{!article && <p>{entry.summary}</p>}</div><span aria-hidden="true">›</span></a></li>
+                        ))}
+                    </ul>
+                </section>
+                <a class="back" href={support}><span aria-hidden="true">‹</span> {copy.back}</a>
+            </div>
+        )}
+    </div>
+</Base>

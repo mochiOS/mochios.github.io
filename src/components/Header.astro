@@ -21,6 +21,7 @@ const { t } = routes;
             <a href={routes.home + "#download"}>{t.nav.install}</a>
             <a href={links.github}>{t.nav.github}</a>
             <a href={routes.security} aria-current={Astro.url.pathname === routes.security ? "page" : undefined}>{t.nav.security}</a>
+            <a href={routes.support} aria-current={routes.ja === "/support/" ? "page" : routes.ja.startsWith("/support/") ? "location" : undefined}>{t.nav.support}</a>
         </nav>
         <div class="tools">
             <select class="language" aria-label={t.ui.language} autocomplete="off" hidden>
@@ -72,7 +73,7 @@ const { t } = routes;
     header.addEventListener("focusout", (event) => {
         if (!header.contains(event.relatedTarget as Node)) close();
     });
-    window.matchMedia("(max-width: 46rem)").addEventListener("change", close);
+    window.matchMedia("(max-width: 57rem)").addEventListener("change", close);
 </script>
 
 <style>
@@ -140,7 +141,7 @@ const { t } = routes;
         color: var(--text-primary);
     }
     .menu { display: none; }
-    @media (max-width: 46rem) {
+    @media (max-width: 57rem) {
         .header-inner { grid-template-columns: 1fr auto auto; }
         .menu {
             display: grid;
@@ -174,6 +175,8 @@ const { t } = routes;
             .menu[aria-expanded="false"] + nav {
                 position: static;
                 display: flex;
+                flex-wrap: wrap;
+                gap: 0 12px;
                 padding: 0;
                 border: 0;
             }

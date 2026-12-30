@@ -158,7 +158,31 @@
     "about": "What's this?",
     "headline": "Make the \nsecure choice \nthe easy choice."
   },
+  "support": {
+    "title": "mochiOS Support",
+    "description": "Learn how to use mochiOS and its apps. Find guides by product or search for a specific task.",
+    "search": "Search support articles",
+    "count": "Results found: {count}",
+    "empty": "No articles found. Try another word or choose an app below.",
+    "browse": "Browse by product or app",
+    "guides": "Featured guides",
+    "read": "Read the guide",
+    "topics": "Common topics",
+    "related": "Related articles",
+    "breadcrumb": "Breadcrumb",
+    "published": "Published",
+    "back": "Back to mochiOS Support",
+    "categories": {
+      "mochios": "Prepare for installation and get to know the desktop.",
+      "files": "Organize files and preview your photos.",
+      "mail": "Find a message or pick up where you left off on a draft.",
+      "terra": "Work with tabs and make web pages easier to read.",
+      "edit": "Save a document and find text in it.",
+      "settings": "Check system information, change the theme, or connect to Wi-Fi."
+    }
+  },
   "nav": {
+    "support": "Support",
     "about": "About",
     "development": "Development",
     "install": "Install",

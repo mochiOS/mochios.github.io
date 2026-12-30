@@ -6,6 +6,14 @@ https://github.com/mochiOS/mochios.github.io/blob/main/license
 
 Third-party materials retain their respective licenses.
 
+Support application icons — mochiOS Team
+https://github.com/mochiOS/Files.app
+https://github.com/mochiOS/Mail.app
+https://github.com/mochiOS/Terra.app
+https://github.com/mochiOS/Edit.app
+https://github.com/mochiOS/Settings.app
+Files, Terra, Edit and Settings — Apache License 2.0 — /Apache-2.0.txt
+
 Inter — Copyright 2020 The Inter Project Authors
 SIL Open Font License 1.1 — /Inter-OFL.txt
 

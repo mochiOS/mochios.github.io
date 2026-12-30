@@ -1,0 +1,7 @@
+---
+import Support from "../../views/Support.astro";
+import { supportPaths } from "../../support";
+
+export const getStaticPaths = supportPaths;
+---
+<Support slug={Astro.params.slug} />

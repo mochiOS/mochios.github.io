@@ -1,0 +1,103 @@
+---
+import { locale } from "../i18n";
+import { products, type Guide } from "../support";
+
+interface Props { entries: Guide[] }
+const { entries } = Astro.props;
+const { t: { support: copy }, support } = locale(Astro.url.pathname);
+---
+<div class="search" role="search" hidden>
+    <label>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" stroke-linecap="round" />
+        </svg>
+        <input type="search" placeholder={copy.search} aria-label={copy.search} aria-controls="results" autocomplete="off" maxlength="120" />
+    </label>
+    <p role="status" data-count={copy.count} data-empty={copy.empty}></p>
+    <ul class="link-list" id="results" hidden>
+        {entries.map(entry => (
+            <li data-keywords={entry.id + " " + entry.keywords} data-body={entry.summary + " " + entry.page.rawContent()}>
+                <a href={support + entry.id + "/"}>
+                    <div>{entry.title}<small>{products[entry.product].name}</small></div>
+                    <span aria-hidden="true">›</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+</div>
+
+<script>
+    const search = document.querySelector<HTMLElement>(".support .search");
+    if (search) {
+        const input = search.querySelector("input")!;
+        const status = search.querySelector("p")!;
+        const results = search.querySelector("ul")!;
+        const normalize = (text: string) => text.normalize("NFKC").toLowerCase()
+            .replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))
+            .replace(/[-‐‑\s*]/g, "");
+        const index = Array.from(results.querySelectorAll("li"), row => ({
+            row,
+            heading: normalize(row.textContent ?? ""),
+            keywords: normalize(row.dataset.keywords ?? ""),
+            body: normalize(row.dataset.body ?? ""),
+        }));
+        function filter() {
+            const words = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+            const matches = [];
+            for (const { row, heading, keywords, body } of index) {
+                const weights = words.map(word => heading.includes(word) ? 3 :
+                    keywords.includes(word) ? 2 : body.includes(word) ? 1 : 0);
+                row.hidden = weights.includes(0);
+                if (!row.hidden) matches.push({ row, score: weights.reduce((a, b) => a + b, 0) });
+            }
+            matches.sort((a, b) => b.score - a.score);
+            results.append(...matches.map(match => match.row));
+            const count = matches.length;
+            results.hidden = !words.length || !count;
+            status.textContent = !words.length ? "" : count
+                ? status.dataset.count!.replace("{count}", String(count))
+                : status.dataset.empty!;
+        }
+        input.addEventListener("input", filter);
+        input.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                input.value = "";
+                filter();
+            } else if (event.key === "Enter" && !event.isComposing && !results.hidden) {
+                event.preventDefault();
+                results.querySelector<HTMLAnchorElement>("li:not([hidden]) a")?.focus();
+            }
+        });
+        window.addEventListener("pageshow", filter);
+        search.hidden = false;
+        filter();
+    }
+</script>
+
+<style>
+    .search { max-width: 38rem; margin: 28px auto 0; text-align: left; }
+    label {
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-l);
+        color: var(--text-secondary);
+    }
+    label:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+    input {
+        background: transparent;
+        border: none;
+        min-width: 0;
+        flex: 1;
+        font: inherit;
+        font-size: 1.125rem;
+        height: 58px;
+        padding: 0 0 0 12px;
+        color: var(--text-primary);
+        outline: none;
+    }
+    input::placeholder, p, small { color: var(--text-secondary); opacity: 1; }
+    p:not(:empty) { margin-block: 24px 8px; }
+    small { display: block; font-weight: 400; margin-top: 4px; }
+</style>

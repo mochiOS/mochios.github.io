@@ -1,0 +1,111 @@
+.support {
+    --page-width: 65rem;
+    padding-bottom: clamp(64px, 8vw, 120px);
+}
+.support h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: -.045em;
+    line-height: 1.2;
+}
+.support h1:lang(ja) { letter-spacing: -.035em; line-height: 1.35; }
+.support h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -.03em; }
+.support .intro {
+    padding-block: clamp(40px, 5vw, 76px) clamp(56px, 6vw, 96px);
+    text-align: center;
+}
+.support .reader { width: clamp(152px, 16vw, 210px); margin: 0 auto 14px; }
+.support .products {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 58rem;
+    margin: clamp(48px, 5vw, 80px) auto 0;
+    gap: 28px 8px;
+}
+.support .products a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    border-radius: var(--radius-m);
+}
+.support :is(.products, .product-title) img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px #1524401a);
+}
+.support :is(.products, .product-title) .mochios { width: 135px; max-width: none; }
+.support .products a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+.support .featured { padding-block: clamp(44px, 5vw, 76px); background: var(--surface-subtle); }
+.support :is(.featured,.topics) h2 { text-align: center; margin-bottom: clamp(22px, 3vw, 40px); }
+.support .guides { display: grid; gap: 28px; grid-template-columns: repeat(2, 1fr); }
+.support .guides a {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--background);
+    border-radius: var(--radius-xl);
+    overflow: clip;
+}
+.support .guides img { width: 100%; }
+.support .guides div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: clamp(22px, 2.5vw, 36px);
+    gap: 12px;
+}
+.support .guides h3 { color: var(--text-primary); font-size: clamp(1.3rem, 2vw, 1.625rem); line-height: 1.4; }
+.support .guides p, .support .product-title p, .support .link-list p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+.support .guides div > span { margin-top: auto; padding-top: 8px; font-weight: 500; }
+.support .guides a:hover div > span { text-decoration: underline; text-underline-offset: 4px; }
+.support .topics { margin-top: clamp(48px, 6vw, 88px); max-width: 48rem; }
+.support .link-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.support .link-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    padding-block: 19px;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+.support .link-list a:hover { color: var(--link); }
+.support .link-list p { margin-top: 5px; }
+.support .link-list a > span { color: var(--link); font-size: 1.5rem; line-height: 1; }
+.support .reading { --page-width: 48rem; }
+.support .crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 28px 56px; font-size: .9375rem; }
+.support .product-title { display: flex; align-items: center; gap: 28px; margin-bottom: 40px; }
+.support .product-title p { margin-top: 8px; }
+.support .reading h1 { font-size: clamp(1.875rem, 4.5vw, 3rem); }
+.support .reading h2 { font-size: clamp(1.375rem, 3vw, 1.75rem); margin-block: 44px 16px; }
+.support .reading .summary { font-size: 1.25rem; line-height: 1.65; margin-top: 18px; }
+.support .meta { display: flex; gap: 4px 24px; flex-wrap: wrap; color: var(--text-secondary); margin: 20px 0 32px; font-size: .9rem; }
+.support article img { border-radius: var(--radius-l); }
+.support .instructions { font-size: 1.125rem; line-height: 1.8; }
+.support .instructions :is(p, ol) { margin-block: 16px; }
+.support .instructions :is(ol,ul) { padding-inline-start: 1.5em; }
+.support .instructions li { padding-inline-start: .4em; margin-bottom: .65em; }
+.support .instructions a, .support .back:hover, .support .crumb a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.support .back { display: inline-block; margin-top: 42px; }
+@media (max-width: 60rem) {
+    .support :is(.products, .product-title) img { height: 60px; width: 60px; }
+    .support :is(.products, .product-title) .mochios { width: 106px; }
+}
+@media (max-width: 46rem) {
+    .support .products { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 28rem; }
+    .support .products a { gap: 10px; font-size: .9375rem; }
+    .support .guides { grid-template-columns: 1fr; }
+    .support .crumb { margin-bottom: 32px; }
+    .support .product-title { flex-direction: column; text-align: center; gap: 12px; }
+    .support .meta { flex-direction: column; }
+    .support .instructions, .support .link-list a { font-size: 1.0625rem; }
+}

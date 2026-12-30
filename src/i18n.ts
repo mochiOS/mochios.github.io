@@ -15,6 +15,7 @@ export function locale(pathname: string) {
         alternate: english ? ja : en,
         other: english ? "ja" as const : "en" as const,
         security: home + "security/",
+        support: home + "support/",
         credits: home + "photo-credits/",
     };
 }
