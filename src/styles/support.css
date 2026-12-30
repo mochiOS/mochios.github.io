@@ -91,6 +91,13 @@
 .support .meta { display: flex; gap: 4px 24px; flex-wrap: wrap; color: var(--text-secondary); margin: 20px 0 32px; font-size: .9rem; }
 .support article img { border-radius: var(--radius-l); }
 .support .instructions { font-size: 1.125rem; line-height: 1.8; }
+.support .instructions a:has(> img) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 24px auto;
+    cursor: zoom-in;
+}
 .support .instructions :is(p, ol) { margin-block: 16px; }
 .support .instructions :is(ol,ul) { padding-inline-start: 1.5em; }
 .support .instructions li { padding-inline-start: .4em; margin-bottom: .65em; }
