@@ -193,12 +193,12 @@
     "published": "Published",
     "back": "Back to mochiOS Support",
     "categories": {
-      "mochios": "Prepare for installation and get to know the desktop.",
-      "files": "Organize files and preview your photos.",
+      "mochios": "Check for downloads and updates or find apps on the desktop.",
+      "files": "Preview photos and documents, organize files, or restore a deleted file.",
       "mail": "Set up an account, send a message, or find mail in your inbox.",
       "terra": "Organize tabs and save pages to read later.",
       "edit": "Edit and save text, find a passage, or recover a draft.",
-      "settings": "Adjust the display and notifications, manage your account, or review app permissions.",
+      "settings": "Make text easier to read, change notifications, or review app permissions.",
       "calculator": "Reuse calculations, convert units, and switch calculator modes.",
       "calendar": "Add events and change their dates and times.",
       "disk-utility": "Check available space or find out why a volume is read-only.",
@@ -206,7 +206,7 @@
       "keyboard": "Choose the layout for your onscreen keyboard.",
       "keychain": "Store passwords and manage which apps can access each item.",
       "system-monitor": "Find running processes and compare CPU and memory use.",
-      "terminal": "Split a window into panes, search output, and manage profiles.",
+      "terminal": "Split a window into panes, search command output, or change your profile.",
       "viewer": "Open images, zoom in on details, and rotate the view."
     }
   },

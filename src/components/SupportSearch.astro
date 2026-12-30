@@ -18,7 +18,7 @@ const { t: { support: copy }, support } = locale(Astro.url.pathname);
         {entries.map(entry => (
             <li data-keywords={entry.id + " " + entry.keywords} data-body={entry.summary + " " + entry.page.rawContent()}>
                 <a href={support + entry.id + "/"}>
-                    <div>{entry.title}<small>{products[entry.product].name}</small></div>
+                    <div><span>{entry.title}</span><small>{products[entry.product].name}</small></div>
                     <span aria-hidden="true">›</span>
                 </a>
             </li>
@@ -27,28 +27,29 @@ const { t: { support: copy }, support } = locale(Astro.url.pathname);
 </div>
 
 <script>
+    import { indexGuide, searchScore, searchTerms } from "../support-search";
+
     const search = document.querySelector<HTMLElement>(".support .search");
     if (search) {
         const input = search.querySelector("input")!;
         const status = search.querySelector("p")!;
         const results = search.querySelector("ul")!;
-        const normalize = (text: string) => text.normalize("NFKC").toLowerCase()
-            .replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))
-            .replace(/[-‐‑\s*]/g, "");
         const index = Array.from(results.querySelectorAll("li"), row => ({
             row,
-            heading: normalize(row.textContent ?? ""),
-            keywords: normalize(row.dataset.keywords ?? ""),
-            body: normalize(row.dataset.body ?? ""),
+            fields: indexGuide(
+                row.querySelector("div span")!.textContent ?? "",
+                row.querySelector("small")!.textContent ?? "",
+                row.dataset.keywords ?? "",
+                row.dataset.body ?? "",
+            ),
         }));
         function filter() {
-            const words = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+            const words = searchTerms(input.value);
             const matches = [];
-            for (const { row, heading, keywords, body } of index) {
-                const weights = words.map(word => heading.includes(word) ? 3 :
-                    keywords.includes(word) ? 2 : body.includes(word) ? 1 : 0);
-                row.hidden = weights.includes(0);
-                if (!row.hidden) matches.push({ row, score: weights.reduce((a, b) => a + b, 0) });
+            for (const { row, fields } of index) {
+                const score = searchScore(fields, words);
+                row.hidden = !score;
+                if (score) matches.push({ row, score });
             }
             matches.sort((a, b) => b.score - a.score);
             results.append(...matches.map(match => match.row));
@@ -60,10 +61,11 @@ const { t: { support: copy }, support } = locale(Astro.url.pathname);
         }
         input.addEventListener("input", filter);
         input.addEventListener("keydown", event => {
+            if (event.isComposing) return;
             if (event.key === "Escape") {
                 input.value = "";
                 filter();
-            } else if (event.key === "Enter" && !event.isComposing && !results.hidden) {
+            } else if (event.key === "Enter" && !results.hidden) {
                 event.preventDefault();
                 results.querySelector<HTMLAnchorElement>("li:not([hidden]) a")?.focus();
             }
