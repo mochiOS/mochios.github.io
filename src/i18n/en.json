@@ -195,10 +195,19 @@
     "categories": {
       "mochios": "Prepare for installation and get to know the desktop.",
       "files": "Organize files and preview your photos.",
-      "mail": "Find a message or pick up where you left off on a draft.",
-      "terra": "Work with tabs and make web pages easier to read.",
-      "edit": "Save a document and find text in it.",
-      "settings": "Check system information, change the theme, or connect to Wi-Fi."
+      "mail": "Set up an account, send a message, or find mail in your inbox.",
+      "terra": "Organize tabs and save pages to read later.",
+      "edit": "Edit and save text, find a passage, or recover a draft.",
+      "settings": "Adjust the display and notifications, manage your account, or review app permissions.",
+      "calculator": "Reuse calculations, convert units, and switch calculator modes.",
+      "calendar": "Add events and change their dates and times.",
+      "disk-utility": "Check available space or find out why a volume is read-only.",
+      "fonts": "Preview typefaces and add fonts to your library.",
+      "keyboard": "Choose the layout for your onscreen keyboard.",
+      "keychain": "Store passwords and manage which apps can access each item.",
+      "system-monitor": "Find running processes and compare CPU and memory use.",
+      "terminal": "Split a window into panes, search output, and manage profiles.",
+      "viewer": "Open images, zoom in on details, and rotate the view."
     }
   },
   "nav": {
